@@ -3,7 +3,7 @@ import os, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 import pandas as pd
 import streamlit as st
-from predict import Detector, domains_from_pcap
+from predict import Detector, domains_from_csv, domains_from_pcap
 
 st.set_page_config(page_title="DNS Threat Detector", layout="wide")
 st.title("DNS Tunneling and DGA Detector")
@@ -57,9 +57,10 @@ with tab2:
     f = st.file_uploader("Text or CSV file, one domain per line (or a 'domain' column)", type=["txt", "csv"])
     if f:
         if f.name.endswith(".csv"):
-            d = pd.read_csv(f)
-            col = "domain" if "domain" in d.columns else d.columns[0]
-            names = d[col].astype(str).tolist()
+            names = domains_from_csv(f)
+            if not names:
+                st.error("Could not find a column of domain names in this CSV.")
+                st.stop()
         else:
             names = [l.strip() for l in f.read().decode(errors="ignore").splitlines() if l.strip()]
         show(det.classify(names))

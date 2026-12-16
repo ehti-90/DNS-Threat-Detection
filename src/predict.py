@@ -9,6 +9,33 @@ import pandas as pd
 from detector import Detector  # noqa: F401  (re-exported for app.py)
 
 
+_DOMAIN_RE = r"^(?=.{3,253}$)[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+\.?$"
+_HEADER_NAMES = {"domain", "domains", "query", "qname", "name", "host", "hostname", "fqdn"}
+
+
+def domains_from_csv(src):
+    """Find the column of domain names in a CSV, with or without a header row.
+    Uses a column named like 'domain' if there is one, otherwise the column whose
+    values most often look like domain names (so a label column such as
+    'dga'/'legit' is never mistaken for the domains)."""
+    d = pd.read_csv(src, header=None, dtype=str, keep_default_na=False)
+    if d.empty:
+        return []
+    first = [str(v).strip().lower() for v in d.iloc[0]]
+    for i, v in enumerate(first):
+        if v in _HEADER_NAMES:
+            return d.iloc[1:, i].str.strip().loc[lambda s: s != ""].tolist()
+    sample = d.head(2000)
+    share = {c: sample[c].str.strip().str.match(_DOMAIN_RE).mean() for c in d.columns}
+    col = max(share, key=share.get)
+    if share[col] < 0.5:
+        return []
+    s = d[col].str.strip()
+    if not pd.Series([s.iloc[0]]).str.match(_DOMAIN_RE).iloc[0]:
+        s = s.iloc[1:]          # first row was a header such as "url"
+    return s[s != ""].tolist()
+
+
 def domains_from_pcap(path):
     """Read DNS queries from a capture file. Returns time, domain."""
     from scapy.all import rdpcap, DNS, DNSQR
