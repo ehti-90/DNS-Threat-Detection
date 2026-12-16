@@ -67,6 +67,10 @@ On Linux or macOS, use `python3 -m venv .venv` and `source .venv/bin/activate`.
 
 ## Run the demo
 
+On Windows, double-click `run_demo.bat`. On first run it sets up `.venv` if needed. It then starts the demo and opens http://localhost:8501 in your browser once the models have loaded. Close its window to stop the demo.
+
+Or start it by hand:
+
 ```powershell
 streamlit run app.py                 # or: python -m streamlit run app.py
 python src\predict.py google.com xjw9qkzpl3vb.ru r30995.tunnel.tuns.org
