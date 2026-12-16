@@ -1,0 +1,23 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Datasets (download them yourself, see README)
+data/*
+!data/PUT_DATASETS_HERE.txt
+
+# Local notes for the coding assistant
+CLAUDE_CODE_PROMPT.md
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Reports (kept locally, not published)
+report.md
+report.docx
+~$*

@@ -1,0 +1,4 @@
+Put the dataset files here (not included, download them from the sources in README.md):
+  train_combined_multiclass.csv.gz
+  test_combined_multiclass.csv.gz
+  gta-v1.parquet  (inside the DGTA-BENCH zip)

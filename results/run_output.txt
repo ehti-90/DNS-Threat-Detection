@@ -1,0 +1,88 @@
+
+===== dns_threats: 400,949 names after cleaning =====
+{'normal': 194189, 'dga': 198968, 'tunneling': 7792} | families: {0: 1, 1: 1, 2: 1}
+split {'train': 61469, 'val': 8781, 'test': 17542}
+shortcut {'distinct_tunneling_parent_domains': 6242, 'top_tunneling_parents': {'securitytesting.online': 1217, 'harpozedcompute.com': 335, 'acd501ce43e14f5d2fdb6e0024a6523db4': 1, 'oarjil': 1, '3fe301836f9904aa1062a90034b772005e': 1}, 'share_with_subdomain': {'normal': 0.005005432851500342, 'dga': 0.0016635840939246511, 'tunneling': 0.19917864476386038}, 'macro_f1_using_only_has_subdomain': 0.3239734780201983, 'macro_f1_using_only_length': 0.667404581165204}
+rule {'entropy_limit': 1.6, 'length_limit': 8, 'binary_precision': 0.6058335021267977, 'binary_recall': 0.9427400714435806, 'binary_f1': 0.7376382095441655, 'fpr': 0.727567298105683}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797436883.978542     514 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797436899.748821     514 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+seed 0: LR 0.8037 RF 0.9294 CNN 0.9519
+seed 1: LR 0.7986 RF 0.9324 CNN 0.9562
+seed 2: LR 0.8030 RF 0.9309 CNN 0.9410
+realistic {"n_normal": 8024, "n_malicious": 81, "random_forest": {"default": {"binary_precision": 0.15873015873015872, "binary_recall": 0.9876543209876543, "binary_f1": 0.2735042735042735, "fpr": 0.05284147557328016}, "at_val_fpr_0.001": {"threshold": 0.9933333333333333, "binary_precision": 0.7727272727272727, "binary_recall": 0.6296296296296297, "binary_f1": 0.6938775510204083, "fpr": 0.0018693918245264206}, "at_val_fpr_0.01": {"threshold": 0.92, "binary_precision": 0.44375, "binary_recall": 0.8765432098765432, "binary_f1": 0.5892116182572613, "fpr": 0.01109172482552343}, "hard_normal_count": 315, "har
+LOFO skipped (no family labels)
+
+===== dgta: 697,616 names after cleaning =====
+{'normal': 162999, 'dga': 480172, 'tunneling': 54445} | families: {0: 2, 1: 49, 2: 4}
+split {'train': 78685, 'val': 10534, 'test': 21454}
+shortcut {'distinct_tunneling_parent_domains': 4, 'top_tunneling_parents': {'tuns.org': 30000, 'example.org': 13756, 'hidemyself.org': 10688, 'fedoraproject.org': 1}, 'share_with_subdomain': {'normal': 0.26097706120896447, 'dga': 0.0715451963046575, 'tunneling': 1.0}, 'macro_f1_using_only_has_subdomain': 0.5181042602547739, 'macro_f1_using_only_length': 0.6764173939639703}
+rule {'entropy_limit': 2.600000000000001, 'length_limit': 4, 'binary_precision': 0.7029604920254352, 'binary_recall': 0.9542913747965754, 'binary_f1': 0.8095681142891444, 'fpr': 0.7784455675454173}
+seed 0: LR 0.8764 RF 0.9077 CNN 0.9193
+seed 1: LR 0.8776 RF 0.9083 CNN 0.9178
+seed 2: LR 0.8681 RF 0.9047 CNN 0.9137
+realistic {"n_normal": 7321, "n_malicious": 73, "random_forest": {"default": {"binary_precision": 0.08928571428571429, "binary_recall": 0.8904109589041096, "binary_f1": 0.16229712858926343, "fpr": 0.0905613987160224}, "at_val_fpr_0.001": {"threshold": 0.9841119862988085, "binary_precision": 0.8, "binary_recall": 0.6575342465753424, "binary_f1": 0.7218045112781954, "fpr": 0.0016391203387515366}, "at_val_fpr_0.01": {"threshold": 0.8473368159350458, "binary_precision": 0.4420289855072464, "binary_recall": 0.8356164383561644, "binary_f1": 0.5781990521327015, "fpr": 0.010517688840322361}, "hard_normal_count"
+LOFO over 53 families
+LOFO {'class': 'dga', 'family': 'alureon', 'n_held_out': 816, 'rf_correct_class': 0.9730392156862745, 'rf_flagged_not_normal': 0.9730392156862745, 'cnn_correct_class': 0.9644607843137255, 'cnn_flagged_not_normal': 0.9644607843137255}
+LOFO {'class': 'dga', 'family': 'banjori', 'n_held_out': 816, 'rf_correct_class': 0.7352941176470589, 'rf_flagged_not_normal': 0.7352941176470589, 'cnn_correct_class': 0.9938725490196079, 'cnn_flagged_not_normal': 0.9938725490196079}
+WARNING:tensorflow:5 out of the last 14 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7ff28f213f60> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+LOFO {'class': 'dga', 'family': 'bedep', 'n_held_out': 816, 'rf_correct_class': 0.9938725490196079, 'rf_flagged_not_normal': 0.9938725490196079, 'cnn_correct_class': 0.9987745098039216, 'cnn_flagged_not_normal': 0.9987745098039216}
+LOFO {'class': 'dga', 'family': 'chinad', 'n_held_out': 816, 'rf_correct_class': 0.9963235294117647, 'rf_flagged_not_normal': 0.9963235294117647}
+LOFO {'class': 'dga', 'family': 'corebot', 'n_held_out': 816, 'rf_correct_class': 0.006127450980392157, 'rf_flagged_not_normal': 0.006127450980392157}
+LOFO {'class': 'dga', 'family': 'cryptolocker', 'n_held_out': 816, 'rf_correct_class': 0.9889705882352942, 'rf_flagged_not_normal': 0.9889705882352942}
+LOFO {'class': 'dga', 'family': 'dircrypt', 'n_held_out': 816, 'rf_correct_class': 0.9852941176470589, 'rf_flagged_not_normal': 0.9852941176470589}
+LOFO {'class': 'dga', 'family': 'dyre', 'n_held_out': 816, 'rf_correct_class': 0.03553921568627451, 'rf_flagged_not_normal': 0.03553921568627451}
+LOFO {'class': 'dga', 'family': 'fobber_v1', 'n_held_out': 816, 'rf_correct_class': 0.9987745098039216, 'rf_flagged_not_normal': 0.9987745098039216}
+LOFO {'class': 'dga', 'family': 'fobber_v2', 'n_held_out': 816, 'rf_correct_class': 0.9852941176470589, 'rf_flagged_not_normal': 0.9852941176470589}
+WARNING:tensorflow:6 out of the last 15 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7ff286c9ed40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+LOFO {'class': 'dga', 'family': 'gozi_gpl', 'n_held_out': 816, 'rf_correct_class': 0.4644607843137255, 'rf_flagged_not_normal': 0.4644607843137255, 'cnn_correct_class': 0.38112745098039214, 'cnn_flagged_not_normal': 0.38112745098039214}
+LOFO {'class': 'dga', 'family': 'gozi_luther', 'n_held_out': 816, 'rf_correct_class': 0.38480392156862747, 'rf_flagged_not_normal': 0.38480392156862747, 'cnn_correct_class': 0.5147058823529411, 'cnn_flagged_not_normal': 0.5147058823529411}
+LOFO {'class': 'dga', 'family': 'gozi_nasa', 'n_held_out': 816, 'rf_correct_class': 0.43504901960784315, 'rf_flagged_not_normal': 0.43504901960784315, 'cnn_correct_class': 0.36764705882352944, 'cnn_flagged_not_normal': 0.36764705882352944}
+LOFO {'class': 'dga', 'family': 'gozi_rfc4343', 'n_held_out': 816, 'rf_correct_class': 0.4987745098039216, 'rf_flagged_not_normal': 0.4987745098039216, 'cnn_correct_class': 0.5171568627450981, 'cnn_flagged_not_normal': 0.5171568627450981}
+LOFO {'class': 'dga', 'family': 'kraken_v1', 'n_held_out': 816, 'rf_correct_class': 0.7647058823529411, 'rf_flagged_not_normal': 0.7647058823529411}
+LOFO {'class': 'dga', 'family': 'kraken_v2', 'n_held_out': 816, 'rf_correct_class': 0.9375, 'rf_flagged_not_normal': 0.9375}
+LOFO {'class': 'dga', 'family': 'locky', 'n_held_out': 816, 'rf_correct_class': 0.9730392156862745, 'rf_flagged_not_normal': 0.9730392156862745}
+LOFO {'class': 'dga', 'family': 'matsnu', 'n_held_out': 816, 'rf_correct_class': 0.023284313725490197, 'rf_flagged_not_normal': 0.023284313725490197, 'cnn_correct_class': 0.03676470588235294, 'cnn_flagged_not_normal': 0.03676470588235294}
+LOFO {'class': 'dga', 'family': 'murofet_v1', 'n_held_out': 816, 'rf_correct_class': 1.0, 'rf_flagged_not_normal': 1.0}
+LOFO {'class': 'dga', 'family': 'murofet_v2', 'n_held_out': 816, 'rf_correct_class': 0.9963235294117647, 'rf_flagged_not_normal': 0.9963235294117647}
+LOFO {'class': 'dga', 'family': 'murofet_v3', 'n_held_out': 816, 'rf_correct_class': 1.0, 'rf_flagged_not_normal': 1.0}
+LOFO {'class': 'dga', 'family': 'necurs', 'n_held_out': 816, 'rf_correct_class': 0.9767156862745098, 'rf_flagged_not_normal': 0.9767156862745098}
+LOFO {'class': 'dga', 'family': 'nymaim', 'n_held_out': 816, 'rf_correct_class': 0.07598039215686274, 'rf_flagged_not_normal': 0.07598039215686274}
+LOFO {'class': 'dga', 'family': 'padcrypt', 'n_held_out': 816, 'rf_correct_class': 0.9276960784313726, 'rf_flagged_not_normal': 0.9276960784313726}
+LOFO {'class': 'dga', 'family': 'pizd', 'n_held_out': 816, 'rf_correct_class': 0.022058823529411766, 'rf_flagged_not_normal': 0.022058823529411766}
+LOFO {'class': 'dga', 'family': 'proslikefan', 'n_held_out': 816, 'rf_correct_class': 0.9252450980392157, 'rf_flagged_not_normal': 0.9252450980392157}
+LOFO {'class': 'dga', 'family': 'pushdo', 'n_held_out': 816, 'rf_correct_class': 0.6703431372549019, 'rf_flagged_not_normal': 0.6703431372549019}
+LOFO {'class': 'dga', 'family': 'pykspa', 'n_held_out': 816, 'rf_correct_class': 0.9068627450980392, 'rf_flagged_not_normal': 0.9068627450980392}
+LOFO {'class': 'dga', 'family': 'pykspa_noise', 'n_held_out': 816, 'rf_correct_class': 0.9117647058823529, 'rf_flagged_not_normal': 0.9117647058823529}
+LOFO {'class': 'dga', 'family': 'qadars', 'n_held_out': 816, 'rf_correct_class': 0.9607843137254902, 'rf_flagged_not_normal': 0.9607843137254902}
+LOFO {'class': 'dga', 'family': 'qakbot', 'n_held_out': 816, 'rf_correct_class': 0.9963235294117647, 'rf_flagged_not_normal': 0.9963235294117647}
+LOFO {'class': 'dga', 'family': 'ramdo', 'n_held_out': 816, 'rf_correct_class': 0.9975490196078431, 'rf_flagged_not_normal': 0.9975490196078431}
+LOFO {'class': 'dga', 'family': 'ramnit', 'n_held_out': 816, 'rf_correct_class': 0.9791666666666666, 'rf_flagged_not_normal': 0.9791666666666666}
+LOFO {'class': 'dga', 'family': 'ranbyus_v1', 'n_held_out': 816, 'rf_correct_class': 0.9889705882352942, 'rf_flagged_not_normal': 0.9889705882352942}
+LOFO {'class': 'dga', 'family': 'ranbyus_v2', 'n_held_out': 816, 'rf_correct_class': 0.9987745098039216, 'rf_flagged_not_normal': 0.9987745098039216}
+LOFO {'class': 'dga', 'family': 'rovnix', 'n_held_out': 816, 'rf_correct_class': 0.42892156862745096, 'rf_flagged_not_normal': 0.42892156862745096}
+LOFO {'class': 'dga', 'family': 'shiotob', 'n_held_out': 816, 'rf_correct_class': 0.8541666666666666, 'rf_flagged_not_normal': 0.8541666666666666}
+LOFO {'class': 'dga', 'family': 'simda', 'n_held_out': 816, 'rf_correct_class': 0.5514705882352942, 'rf_flagged_not_normal': 0.5514705882352942}
+LOFO {'class': 'dga', 'family': 'sisron', 'n_held_out': 816, 'rf_correct_class': 0.9840686274509803, 'rf_flagged_not_normal': 0.9840686274509803}
+LOFO {'class': 'dga', 'family': 'suppobox_1', 'n_held_out': 816, 'rf_correct_class': 0.013480392156862746, 'rf_flagged_not_normal': 0.013480392156862746}
+LOFO {'class': 'dga', 'family': 'suppobox_2', 'n_held_out': 816, 'rf_correct_class': 0.02696078431372549, 'rf_flagged_not_normal': 0.02696078431372549}
+LOFO {'class': 'dga', 'family': 'suppobox_3', 'n_held_out': 816, 'rf_correct_class': 0.09803921568627451, 'rf_flagged_not_normal': 0.09803921568627451}
+LOFO {'class': 'dga', 'family': 'symmi', 'n_held_out': 816, 'rf_correct_class': 0.29411764705882354, 'rf_flagged_not_normal': 0.29534313725490197}
+LOFO {'class': 'dga', 'family': 'tempedreve', 'n_held_out': 816, 'rf_correct_class': 0.9571078431372549, 'rf_flagged_not_normal': 0.9571078431372549}
+LOFO {'class': 'dga', 'family': 'tinba', 'n_held_out': 816, 'rf_correct_class': 0.9889705882352942, 'rf_flagged_not_normal': 0.9889705882352942}
+LOFO {'class': 'dga', 'family': 'vawtrak_v1', 'n_held_out': 816, 'rf_correct_class': 0.9571078431372549, 'rf_flagged_not_normal': 0.9571078431372549}
+LOFO {'class': 'dga', 'family': 'vawtrak_v2', 'n_held_out': 816, 'rf_correct_class': 0.6017156862745098, 'rf_flagged_not_normal': 0.6017156862745098}
+LOFO {'class': 'dga', 'family': 'vawtrak_v3', 'n_held_out': 816, 'rf_correct_class': 0.4338235294117647, 'rf_flagged_not_normal': 0.4338235294117647}
+LOFO {'class': 'dga', 'family': 'zeus-newgoz', 'n_held_out': 816, 'rf_correct_class': 1.0, 'rf_flagged_not_normal': 1.0}
+LOFO {'class': 'tunneling', 'family': 'dns2tcp', 'n_held_out': 4555, 'rf_correct_class': 0.6375411635565312, 'rf_flagged_not_normal': 0.9029637760702525, 'cnn_correct_class': 0.6781558726673985, 'cnn_flagged_not_normal': 0.9958287596048299}
+LOFO {'class': 'tunneling', 'family': 'dnscapy', 'n_held_out': 10000, 'rf_correct_class': 0.961, 'rf_flagged_not_normal': 0.961, 'cnn_correct_class': 1.0, 'cnn_flagged_not_normal': 1.0}
+LOFO {'class': 'tunneling', 'family': 'iodine', 'n_held_out': 6134, 'rf_correct_class': 0.988425171177046, 'rf_flagged_not_normal': 0.9907075317900228, 'cnn_correct_class': 0.9885881969351158, 'cnn_flagged_not_normal': 0.9911966090642321}
+LOFO {'class': 'tunneling', 'family': 'tuns', 'n_held_out': 10000, 'rf_correct_class': 0.3861, 'rf_flagged_not_normal': 0.3861, 'cnn_correct_class': 0.3861, 'cnn_flagged_not_normal': 0.3861}
+
+===== cross: train dgta -> test dns_threats =====
+{"test_size_after_overlap_removal": 17503, "removed_overlap": 39, "random_forest": {"macro_f1": 0.5946786802167409, "normal_precision": 0.824959102594064, "normal_recall": 0.8829414707353677, "normal_f1": 0.8529660505013894, "dga_precision": 0.7770499209396883, "dga_recall": 0.8566803635910846, "dga_f1": 0.8149244891915902, "tunneling_precision": 1.0, "tunneling_recall": 0.061653116531165314, "tunneling_f1": 0.11614550095724314, "fpr": 0.11705852926463231, "roc_auc_ovr_macro": 0.8736491263388918}, "cnn": {"macro_f1": 0.6008829661900359, "normal_precision": 0.8487080415358609, "normal_recall": 0.879064532266133, "normal_f1": 0.8636196092886104, "dga_precision": 0.7766341837293332, "dga_recall
+
+===== cross: train dns_threats -> test dgta =====
+{"test_size_after_overlap_removal": 21423, "removed_overlap": 31, "random_forest": {"macro_f1": 0.7812643573216382, "normal_precision": 0.6531993233157528, "normal_recall": 0.8989317995069844, "normal_f1": 0.7566134516742551, "dga_precision": 0.8950109188644381, "dga_recall": 0.6684230334964245, "dga_f1": 0.7652973283539213, "tunneling_precision": 0.8771444382955175, "tunneling_recall": 0.7731707317073171, "tunneling_f1": 0.8218822919367385, "fpr": 0.10106820049301561, "roc_auc_ovr_macro": 0.917966518959059}, "cnn": {"macro_f1": 0.7974619925578444, "normal_precision": 0.6533427305678614, "normal_recall": 0.8886606409202958, "normal_f1": 0.7530463038180342, "dga_precision": 0.8819455375413191
+done in 20.1 min
