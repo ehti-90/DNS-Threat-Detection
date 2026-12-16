@@ -1,0 +1,117 @@
+{
+ "seconds_to_classify": 80.4,
+ "all": {
+  "names": 674898,
+  "legit": 337398,
+  "dga": 337500,
+  "uncertain": 0.1151,
+  "false_positive_rate": 0.0098,
+  "legit_uncertain": 0.0959,
+  "false_negative_rate": 0.0714,
+  "dga_caught": 0.7942,
+  "dga_uncertain": 0.1344,
+  "accuracy_on_firm_answers": 0.9541,
+  "legit_decided_by_allowlist": 0.1176
+ },
+ "not_in_training": {
+  "names": 656741,
+  "legit": 325203,
+  "dga": 331538,
+  "uncertain": 0.1155,
+  "false_positive_rate": 0.0101,
+  "legit_uncertain": 0.0969,
+  "false_negative_rate": 0.0721,
+  "dga_caught": 0.7942,
+  "dga_uncertain": 0.1337,
+  "accuracy_on_firm_answers": 0.9532,
+  "legit_decided_by_allowlist": 0.1151
+ },
+ "not_in_our_data": {
+  "names": 465813,
+  "legit": 198547,
+  "dga": 267266,
+  "uncertain": 0.1192,
+  "false_positive_rate": 0.0127,
+  "legit_uncertain": 0.1096,
+  "false_negative_rate": 0.07,
+  "dga_caught": 0.8037,
+  "dga_uncertain": 0.1263,
+  "accuracy_on_firm_answers": 0.9482,
+  "legit_decided_by_allowlist": 0.0712
+ },
+ "share_in_training": 0.0269,
+ "share_in_our_data": 0.3098,
+ "families_known": [
+  "corebot",
+  "cryptolocker",
+  "dircrypt",
+  "matsnu",
+  "necurs",
+  "nymaim",
+  "padcrypt",
+  "pushdo",
+  "pykspa",
+  "qadars",
+  "ramdo",
+  "ramnit",
+  "rovnix",
+  "simda",
+  "symmi",
+  "tinba"
+ ],
+ "families_unknown": [
+  "conficker",
+  "emotet",
+  "fobber",
+  "gozi",
+  "kraken",
+  "murofet",
+  "ranbyus",
+  "suppobox",
+  "vawtrak"
+ ],
+ "dga_known_families": {
+  "names": 216000,
+  "legit": 0,
+  "dga": 216000,
+  "uncertain": 0.1209,
+  "false_positive_rate": null,
+  "legit_uncertain": null,
+  "false_negative_rate": 0.0553,
+  "dga_caught": 0.8237,
+  "dga_uncertain": 0.1209,
+  "accuracy_on_firm_answers": 0.937,
+  "legit_decided_by_allowlist": null
+ },
+ "dga_unknown_families": {
+  "names": 121500,
+  "legit": 0,
+  "dga": 121500,
+  "uncertain": 0.1582,
+  "false_positive_rate": null,
+  "legit_uncertain": null,
+  "false_negative_rate": 0.0999,
+  "dga_caught": 0.7418,
+  "dga_uncertain": 0.1582,
+  "accuracy_on_firm_answers": 0.8813,
+  "legit_decided_by_allowlist": null
+ },
+ "confusion": {
+  "dga": {
+   "dga": 267871,
+   "legit": 3287
+  },
+  "normal": {
+   "dga": 24095,
+   "legit": 301733
+  },
+  "tunneling": {
+   "dga": 184,
+   "legit": 20
+  },
+  "uncertain": {
+   "dga": 45350,
+   "legit": 32358
+  }
+ }
+}
