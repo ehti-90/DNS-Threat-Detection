@@ -1,0 +1,26 @@
+{
+  "low": 0.21768984920166773,
+  "high": 0.8209899036292078,
+  "w_cnn": 0.9,
+  "behaviour": {
+    "min_unique": 10,
+    "min_median_len": 20,
+    "min_median_score": 0.5
+  },
+  "trained_on": "DNS Threats + DGTA-BENCH",
+  "features": [
+    "length",
+    "entropy",
+    "digit_ratio",
+    "vowel_ratio",
+    "hex_ratio",
+    "num_parts",
+    "longest_part",
+    "max_consonant_run",
+    "max_digit_run",
+    "has_subdomain",
+    "bigram_score",
+    "word_coverage",
+    "bad_char_ratio"
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "settings": {
+    "dns_threats": [
+      "data\\train_combined_multiclass.csv.gz",
+      "data\\test_combined_multiclass.csv.gz"
+    ],
+    "dgta": [
+      "data\\gta-v1.parquet"
+    ],
+    "scale": 1.0,
+    "epochs": 20,
+    "max_uncertain": 0.1
+  },
+  "sizes": {
+    "train": {
+      "total": 423077,
+      "normal": 186849,
+      "dga": 181942,
+      "tunneling": 54286
+    },
+    "val": {
+      "total": 54712,
+      "normal": 23252,
+      "dga": 24220,
+      "tunneling": 7240
+    },
+    "test": {
+      "total": 87000,
+      "normal": 39899,
+      "dga": 36391,
+      "tunneling": 10710
+    }
+  },
+  "ensemble_weight_cnn": 0.9,
+  "ensemble_val_logloss": {
+    "0.0": 0.24207585573501522,
+    "0.1": 0.21756324285996992,
+    "0.2": 0.19993928968888275,
+    "0.3": 0.1855107643119689,
+    "0.4": 0.17336967955413285,
+    "0.5": 0.1631062602905274,
+    "0.6": 0.15454561595069582,
+    "0.7": 0.14769067091472662,
+    "0.8": 0.1427740845834241,
+    "0.9": 0.14056230804439676,
+    "1.0": 0.1460502266696385
+  },
+  "threshold_tradeoff": [
+    {
+      "target_fpr": 0.001,
+      "target_fnr": 0.005,
+      "low": 0.046113968251924764,
+      "high": 0.9628979369860373,
+      "val_uncertain": 0.3024930545401375,
+      "uncertain_rate": 0.29563218390804596,
+      "false_positive_rate": 0.0010526579613524148,
+      "false_negative_rate": 0.005222819048427847,
+      "accuracy_on_decided": 0.9947617493472585,
+      "malicious_detected_rate": 0.7588586229591728
+    },
+    {
+      "target_fpr": 0.002,
+      "target_fnr": 0.01,
+      "low": 0.08256210219575509,
+      "high": 0.9339682808889286,
+      "val_uncertain": 0.21710045328264366,
+      "uncertain_rate": 0.21289655172413793,
+      "false_positive_rate": 0.0020802526379107246,
+      "false_negative_rate": 0.010530561983822,
+      "accuracy_on_decided": 0.9910336166359999,
+      "malicious_detected_rate": 0.796161440309123
+    },
+    {
+      "target_fpr": 0.005,
+      "target_fnr": 0.01,
+      "low": 0.08256210219575509,
+      "high": 0.8853863487012039,
+      "val_uncertain": 0.18977555198128382,
+      "uncertain_rate": 0.18857471264367817,
+      "false_positive_rate": 0.004762024110879972,
+      "false_negative_rate": 0.010530561983822,
+      "accuracy_on_decided": 0.9897725019123438,
+      "malicious_detected_rate": 0.8388144625379503
+    },
+    {
+      "target_fpr": 0.005,
+      "target_fnr": 0.02,
+      "low": 0.14667196356472278,
+      "high": 0.8853863487012039,
+      "val_uncertain": 0.14366135399912267,
+      "uncertain_rate": 0.1432873563218391,
+      "false_positive_rate": 0.004762024110879972,
+      "false_negative_rate": 0.02023311606972251,
+      "accuracy_on_decided": 0.9841817157270507,
+      "malicious_detected_rate": 0.8388144625379503
+    },
+    {
+      "target_fpr": 0.01,
+      "target_fnr": 0.02,
+      "low": 0.14667196356472278,
+      "high": 0.8209899036292078,
+      "val_uncertain": 0.12509138762977043,
+      "uncertain_rate": 0.12411494252873563,
+      "false_positive_rate": 0.009824807639289205,
+      "false_negative_rate": 0.02023311606972251,
+      "accuracy_on_decided": 0.981877116086192,
+      "malicious_detected_rate": 0.8699390671111017
+    },
+    {
+      "target_fpr": 0.01,
+      "target_fnr": 0.03,
+      "low": 0.21768984920166773,
+      "high": 0.8209899036292078,
+      "val_uncertain": 0.09992323439099283,
+      "uncertain_rate": 0.1,
+      "false_positive_rate": 0.009824807639289205,
+      "false_negative_rate": 0.029553512664274643,
+      "accuracy_on_decided": 0.9767560664112388,
+      "malicious_detected_rate": 0.8699390671111017
+    },
+    {
+      "target_fpr": 0.02,
+      "target_fnr": 0.05,
+      "low": 0.3853038714170883,
+      "high": 0.7135370425571369,
+      "val_uncertain": 0.04710118438368183,
+      "uncertain_rate": 0.04701149425287356,
+      "false_positive_rate": 0.019123286297902203,
+      "false_negative_rate": 0.04872508014691832,
+      "accuracy_on_decided": 0.9626824267277772,
+      "malicious_detected_rate": 0.9000021230971742
+    }
+  ],
+  "thresholds": {
+    "low": 0.21768984920166773,
+    "high": 0.8209899036292078,
+    "target_fpr": 0.01,
+    "target_fnr": 0.03
+  },
+  "test_forced_argmax": {
+    "gradient_boosting": {
+      "macro_f1": 0.9130598680325797,
+      "roc_auc_ovr_macro": 0.9763206071660054,
+      "false_positive_rate": 0.06691897040026065,
+      "false_negative_rate": 0.1297212373410331,
+      "normal_precision": 0.8590184360506703,
+      "normal_recall": 0.9330810295997394,
+      "normal_f1": 0.89451933011365,
+      "dga_precision": 0.9178261930916636,
+      "dga_recall": 0.8265505207331483,
+      "dga_f1": 0.8698003267643104,
+      "tunneling_precision": 0.9668472770686013,
+      "tunneling_recall": 0.9830065359477124,
+      "tunneling_f1": 0.9748599472197786
+    },
+    "cnn": {
+      "macro_f1": 0.9570582136429229,
+      "roc_auc_ovr_macro": 0.9914779479862134,
+      "false_positive_rate": 0.04516403919897742,
+      "false_negative_rate": 0.06328952676163987,
+      "normal_precision": 0.92743074151614,
+      "normal_recall": 0.9548359608010226,
+      "normal_f1": 0.940933845412895,
+      "dga_precision": 0.9486829767283267,
+      "dga_recall": 0.9174521172817455,
+      "dga_f1": 0.9328062136790344,
+      "tunneling_precision": 0.9965514027402368,
+      "tunneling_recall": 0.9983193277310924,
+      "tunneling_f1": 0.9974345818368394
+    },
+    "ensemble": {
+      "macro_f1": 0.9581013115440263,
+      "roc_auc_ovr_macro": 0.992157572528347,
+      "false_positive_rate": 0.041579989473420384,
+      "false_negative_rate": 0.06394768688562875,
+      "normal_precision": 0.9269853582856589,
+      "normal_recall": 0.9584200105265797,
+      "normal_f1": 0.9424406353587756,
+      "dga_precision": 0.952488364788853,
+      "dga_recall": 0.916682696271056,
+      "dga_f1": 0.9342425854874394,
+      "tunneling_precision": 0.9969230769230769,
+      "tunneling_recall": 0.9983193277310924,
+      "tunneling_f1": 0.9976207137858643
+    }
+  },
+  "test_final": {
+    "n": 87000,
+    "uncertain_rate": 0.1,
+    "uncertain_rate_normal": 0.09940098749342088,
+    "uncertain_rate_malicious": 0.10050742022462368,
+    "false_positive_rate": 0.009824807639289205,
+    "false_negative_rate": 0.029553512664274643,
+    "accuracy_on_decided": 0.9767560664112388,
+    "malicious_detected_rate": 0.8699390671111017,
+    "confusion": {
+      "dga": {
+        "dga": 30249,
+        "normal": 1390,
+        "tunneling": 25,
+        "uncertain": 4727
+      },
+      "normal": {
+        "dga": 390,
+        "normal": 35541,
+        "tunneling": 2,
+        "uncertain": 3966
+      },
+      "tunneling": {
+        "dga": 11,
+        "normal": 2,
+        "tunneling": 10690,
+        "uncertain": 7
+      }
+    }
+  },
+  "test_final_by_dataset": {
+    "dns_threats": {
+      "n": 31911,
+      "uncertain_rate": 0.08508037980633637,
+      "uncertain_rate_normal": 0.10210386151797603,
+      "uncertain_rate_malicious": 0.060749086479902556,
+      "false_positive_rate": 0.009267643142476698,
+      "false_negative_rate": 0.02390377588306943,
+      "accuracy_on_decided": 0.9827031100150706,
+      "malicious_detected_rate": 0.915347137637028,
+      "confusion": {
+        "dga": {
+          "dga": 10816,
+          "normal": 313,
+          "tunneling": 6,
+          "uncertain": 791
+        },
+        "normal": {
+          "dga": 173,
+          "normal": 16684,
+          "tunneling": 1,
+          "uncertain": 1917
+        },
+        "tunneling": {
+          "dga": 11,
+          "normal": 1,
+          "tunneling": 1191,
+          "uncertain": 7
+        }
+      }
+    },
+    "dgta": {
+      "n": 55089,
+      "uncertain_rate": 0.10864237869629145,
+      "uncertain_rate_normal": 0.09699867449346715,
+      "uncertain_rate_malicious": 0.11588399823347564,
+      "false_positive_rate": 0.01032001514864609,
+      "false_negative_rate": 0.03173855439422935,
+      "accuracy_on_decided": 0.9732201042684914,
+      "malicious_detected_rate": 0.852377447372295,
+      "confusion": {
+        "dga": {
+          "dga": 19433,
+          "normal": 1077,
+          "tunneling": 19,
+          "uncertain": 3936
+        },
+        "normal": {
+          "dga": 217,
+          "normal": 18857,
+          "tunneling": 1,
+          "uncertain": 2049
+        },
+        "tunneling": {
+          "dga": 0,
+          "normal": 1,
+          "tunneling": 9499,
+          "uncertain": 0
+        }
+      }
+    }
+  },
+  "weakest_families": [
+    {
+      "dataset": "dgta",
+      "family": "nymaim",
+      "n": 555,
+      "detected": 0.08468468468468468,
+      "uncertain": 0.5315315315315315,
+      "missed": 0.3837837837837838
+    },
+    {
+      "dataset": "dgta",
+      "family": "suppobox_2",
+      "n": 548,
+      "detected": 0.20255474452554745,
+      "uncertain": 0.6605839416058394,
+      "missed": 0.13686131386861314
+    },
+    {
+      "dataset": "dgta",
+      "family": "matsnu",
+      "n": 529,
+      "detected": 0.23062381852551986,
+      "uncertain": 0.6294896030245747,
+      "missed": 0.13988657844990549
+    },
+    {
+      "dataset": "dgta",
+      "family": "pizd",
+      "n": 538,
+      "detected": 0.3903345724907063,
+      "uncertain": 0.533457249070632,
+      "missed": 0.0762081784386617
+    },
+    {
+      "dataset": "dgta",
+      "family": "suppobox_1",
+      "n": 568,
+      "detected": 0.3908450704225352,
+      "uncertain": 0.5633802816901409,
+      "missed": 0.045774647887323945
+    },
+    {
+      "dataset": "dgta",
+      "family": "gozi_luther",
+      "n": 572,
+      "detected": 0.4807692307692308,
+      "uncertain": 0.3968531468531469,
+      "missed": 0.12237762237762238
+    },
+    {
+      "dataset": "dgta",
+      "family": "simda",
+      "n": 110,
+      "detected": 0.4818181818181818,
+      "uncertain": 0.35454545454545455,
+      "missed": 0.16363636363636364
+    },
+    {
+      "dataset": "dgta",
+      "family": "gozi_rfc4343",
+      "n": 541,
+      "detected": 0.5341959334565619,
+      "uncertain": 0.35304990757855825,
+      "missed": 0.11275415896487985
+    },
+    {
+      "dataset": "dgta",
+      "family": "gozi_gpl",
+      "n": 570,
+      "detected": 0.5543859649122806,
+      "uncertain": 0.3385964912280702,
+      "missed": 0.10701754385964912
+    },
+    {
+      "dataset": "dgta",
+      "family": "gozi_nasa",
+      "n": 497,
+      "detected": 0.5714285714285714,
+      "uncertain": 0.33400402414486924,
+      "missed": 0.09456740442655935
+    }
+  ],
+  "behaviour_rule_test": {
+    "parents_flagged": 3,
+    "flagged_parents": [
+      "example.org",
+      "harpozedcompute.com",
+      "hidemyself.org"
+    ],
+    "normal_names_flagged": 0,
+    "normal_total": 39899,
+    "dga_names_flagged": 0,
+    "tunneling_names_flagged": 3614,
+    "tunneling_total": 10710,
+    "final_with_behaviour": {
+      "n": 87000,
+      "uncertain_rate": 0.1,
+      "uncertain_rate_normal": 0.09940098749342088,
+      "uncertain_rate_malicious": 0.10050742022462368,
+      "false_positive_rate": 0.009824807639289205,
+      "false_negative_rate": 0.029532281692533066,
+      "accuracy_on_decided": 0.9767688378033206,
+      "malicious_detected_rate": 0.8699602980828433
+    }
+  },
+  "allowlist_eval_note": "built without any validation/test registered domains, so it cannot change the test numbers above",
+  "allowlist_test_normal_hits": 0,
+  "allowlist_size_shipped": 1655888,
+  "thresholds_used_in_demo": {
+    "low": 0.21768984920166773,
+    "high": 0.8209899036292078
+  },
+  "runtime_minutes": 18.895583264033
+}

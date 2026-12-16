@@ -76,7 +76,7 @@ def encode(texts):
     return X
 
 
-def build_cnn(n_classes=3, seed=0):
+def build_cnn(n_classes=3, seed=0, filters=64, dense=64):
     import tensorflow as tf
     from tensorflow.keras import layers
     tf.keras.utils.set_random_seed(seed)
@@ -84,10 +84,10 @@ def build_cnn(n_classes=3, seed=0):
     x = layers.Embedding(len(CHARS) + 1, 32)(inp)
     pools = []
     for k in (2, 3, 4, 5):
-        c = layers.Conv1D(64, k, activation="relu", padding="same")(x)
+        c = layers.Conv1D(filters, k, activation="relu", padding="same")(x)
         pools.append(layers.GlobalMaxPooling1D()(c))
     x = layers.Concatenate()(pools)
-    x = layers.Dense(64, activation="relu")(x)
+    x = layers.Dense(dense, activation="relu")(x)
     x = layers.Dropout(0.3)(x)
     out = layers.Dense(n_classes, activation="softmax")(x)
     m = tf.keras.Model(inp, out)
@@ -96,15 +96,16 @@ def build_cnn(n_classes=3, seed=0):
     return m
 
 
-def train_cnn(tr_texts, ytr, va_texts, yva, seed=0, epochs=6, verbose=0):
+def train_cnn(tr_texts, ytr, va_texts, yva, seed=0, epochs=6, verbose=0,
+              filters=64, dense=64, batch_size=512, patience=2):
     import tensorflow as tf
-    m = build_cnn(seed=seed)
+    m = build_cnn(seed=seed, filters=filters, dense=dense)
     counts = np.bincount(ytr, minlength=3).astype(float)
     cw = {i: (len(ytr) / (3 * counts[i])) if counts[i] else 0.0 for i in range(3)}
-    es = tf.keras.callbacks.EarlyStopping(patience=2, restore_best_weights=True,
+    es = tf.keras.callbacks.EarlyStopping(patience=patience, restore_best_weights=True,
                                           monitor="val_loss")
     m.fit(encode(tr_texts), ytr, validation_data=(encode(va_texts), yva),
-          epochs=epochs, batch_size=512, class_weight=cw, callbacks=[es],
+          epochs=epochs, batch_size=batch_size, class_weight=cw, callbacks=[es],
           verbose=verbose)
     return m
 

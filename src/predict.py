@@ -1,36 +1,12 @@
-"""Load the saved models and classify domain names (used by the demo)."""
-import os, pickle, sys
+"""Command line for the v2 detector, and DNS-query extraction from PCAP files.
+
+  python src/predict.py google.com xjw9qkzpl3vb.ru 4a6f686e20446f65.t.example.com
+"""
+import os, sys
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-import joblib
-import numpy as np
 import pandas as pd
 
-import features as F  # noqa: needed so pickle can find BigramModel
-from features import clean, model_text, feature_matrix
-import models as M
-
-LABELS = ["normal", "dga", "tunneling"]
-
-
-class Detector:
-    def __init__(self, art_dir="artifacts"):
-        import tensorflow as tf
-        self.rf = joblib.load(os.path.join(art_dir, "rf.joblib"))
-        self.bigram = pickle.load(open(os.path.join(art_dir, "bigram.pkl"), "rb"))
-        self.cnn = tf.keras.models.load_model(os.path.join(art_dir, "cnn.keras"))
-
-    def classify(self, names, model="cnn"):
-        names = [clean(n) for n in names]
-        texts = [model_text(n) for n in names]
-        if model == "cnn":
-            p = M.cnn_proba(self.cnn, texts)
-        else:
-            p = self.rf.predict_proba(feature_matrix(texts, self.bigram))
-        k = p.argmax(1)
-        return pd.DataFrame({"domain": names, "model_input": texts,
-                             "class": [LABELS[i] for i in k],
-                             "confidence": p.max(1).round(4),
-                             "alert": k != 0})
+from detector import Detector  # noqa: F401  (re-exported for app.py)
 
 
 def domains_from_pcap(path):
@@ -45,6 +21,8 @@ def domains_from_pcap(path):
 
 
 if __name__ == "__main__":
-    d = Detector()
-    print(d.classify(sys.argv[1:] or ["google.com", "xjw9qkzpl3vb.ru",
-                                      "4a6f686e20446f65.t.example.com"]).to_string())
+    art = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "artifacts_v2")
+    d = Detector(art)
+    names = sys.argv[1:] or ["google.com", "xjw9qkzpl3vb.ru", "4a6f686e20446f65.t.example.com"]
+    pd.set_option("display.width", 200, "display.max_colwidth", 60)
+    print(d.classify(names, behaviour=False)[["domain", "verdict", "confidence", "reason"]].to_string())
