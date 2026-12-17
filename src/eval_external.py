@@ -56,7 +56,7 @@ def main():
     # what the model could have seen: our full cleaned data, and its actual training split
     df = train_v2.load(a)
     tr, _, _ = prep.split(train_v2.subset(df, 1.0), seed=0, test=0.15, val=0.10)
-    name, text = r["domain"].map(prep.clean), None
+    name = r["domain"].map(prep.clean)
     text = name.map(prep.model_text)
     r["in_training"] = name.isin(set(tr["name"])) | text.isin(set(tr["text"]))
     r["in_our_data"] = name.isin(set(df["name"])) | text.isin(set(df["text"]))
